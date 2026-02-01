@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be My Valentine ❤️</title>
+
+  <!-- Romantic Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Base Reset ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff758f, #ffb3c6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ---------- Card ---------- */
+    .container {
+      width: 90%;
+      max-width: 420px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      border-radius: 25px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2rem, 5vw, 2.6rem);
+      color: #9d0208;
+      margin-bottom: 2rem;
+    }
+
+    /* ---------- Buttons ---------- */
+    .buttons {
+      position: relative;
+      height: 70px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    button {
+      padding: 0.8rem 1.8rem;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    #yesBtn {
+      background: #d00000;
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(208, 0, 0, 0.6);
+    }
+
+    #yesBtn:hover,
+    #yesBtn:active {
+      transform: scale(1.1);
+      box-shadow: 0 15px 30px rgba(208, 0, 0, 0.8);
+    }
+
+    #noBtn {
+      background: #dee2e6;
+      color: #444;
+      position: absolute;
+      left: 55%;
+    }
+
+    /* ---------- Success Message ---------- */
+    .message {
+      display: none;
+      margin-top: 2rem;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.8rem;
+      color: #6a040f;
+      animation: pop 0.6s ease forwards;
+    }
+
+    @keyframes pop {
+      0% { opacity: 0; transform: scale(0.5); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* ---------- Floating Hearts ---------- */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      color: #9d0208; /* deep red */
+      text-shadow: 0 0 10px rgba(157, 2, 8, 0.7);
+      animation: floatUp 6s linear infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    /* ---------- Mobile Tweaks ---------- */
+    @media (max-width: 480px) {
+      .container {
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Romantic Background Music (soft & looping) -->
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <h1>Will you be my Valentine? ❤️</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <div class="message" id="message">
+      Yay! I knew you’d say yes ❤️
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+
+    /* ---- No button escape (hover + touch) ---- */
+    function escapeNo() {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 120 - 60;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    noBtn.addEventListener("mouseover", escapeNo);
+    noBtn.addEventListener("touchstart", escapeNo);
+
+    /* ---- Yes button success ---- */
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+      heartBurst();
+    });
+
+    /* ---- Floating hearts ---- */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "&#10084;"; // CSS-colored heart
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 16 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 300);
+
+    function heartBurst() {
+      for (let i = 0; i < 40; i++) {
+        setTimeout(createHeart, i * 40);
+      }
+    }
+  </script>
+
+</body>
+</html>
